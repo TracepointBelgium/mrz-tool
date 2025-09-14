@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MRZ Controletool</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            padding: 20px;
+            max-width: 480px;
+            margin: auto;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        label {
+            font-weight: bold;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 18px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            width: 100%;
+        }
+        #resultaat {
+            margin-top: 20px;
+            font-size: 20px;
+            text-align: center;
+            color: green;
+        }
+    </style>
+</head>
+<body>
+    <h1>MRZ Controlegetal</h1>
+    <label for="input">Voer gegevens in (bv. VIN, kenteken, datum):</label>
+    <input type="text" id="input" placeholder="Bijv. VF1MA000267577210">
+    <button onclick="bereken()">Bereken controlegetal</button>
+    <div id="resultaat"></div>
+
+    <script>
+        function waardeVan(char) {
+            if (!isNaN(char)) return parseInt(char);
+            if (char >= 'A' && char <= 'Z') return char.charCodeAt(0) - 55;
+            if (char === '<') return 0;
+            return 0;
+        }
+
+        function bereken() {
+            const input = document.getElementById("input").value.toUpperCase();
+            const weging = [7, 3, 1];
+            let totaal = 0;
+            for (let i = 0; i < input.length; i++) {
+                const waarde = waardeVan(input[i]);
+                totaal += waarde * weging[i % 3];
+            }
+            const controlegetal = totaal % 10;
+            document.getElementById("resultaat").innerText = `Controlegetal: ${controlegetal}`;
+        }
+    </script>
+</body>
+</html>
